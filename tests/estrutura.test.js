@@ -55,6 +55,13 @@ test('nenhuma URL externa em js, css e html', () => {
   });
 });
 
+test('links e recursos usam caminhos relativos (file:// e GitHub Pages)', () => {
+  const absoluto = /file:\/\/\/|\b[A-Za-z]:[\\/][^\s'"]*|(?:href|src)\s*[=:]\s*["']\/(?!\/)|url\(\s*["']?\//;
+  [...js, ...css, ...html].forEach((f) => assert.ok(!absoluto.test(ler(f)), `${f} contém caminho absoluto`));
+  const cfg = require('../js/config/rodape-config');
+  [cfg.licencaUrl, cfg.pixQr].forEach((u) => assert.ok(!/^(\/|[a-z]+:)/i.test(u), u));
+});
+
 test('AC-03: cada arquivo de js/ carrega no Node e exporta sua API', () => {
   js.forEach((f) => {
     const api = require(path.join(RAIZ, f));
