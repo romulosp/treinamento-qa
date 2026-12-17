@@ -1,0 +1,121 @@
+.subtitulo{margin-bottom:22px}.trilha-card{min-height:178px}.trilha-card h2,.evolucao h2,.etapa h2{margin:0}.selo{text-transform:uppercase;font-size:.7rem}.cert{font-size:.8rem;margin:2px 0 12px}.pe-trilha{margin-top:14px}.andamento,.requisito{flex:1;min-width:130px;font-size:.77rem}.andamento progress,.evolucao progress,.faixa-geral progress{margin:5px 0 8px}.andamento span{color:var(--muted)}.requisito{display:flex;gap:7px;align-items:flex-start}.mapa-topo{padding-bottom:18px;border-bottom:1px solid var(--linha);margin-bottom:20px}.mapa-resumo{border:1px solid var(--linha);padding:10px 14px;border-radius:8px;background:var(--superficie)}.mapa-lista{margin-left:13px;padding-left:26px;border-left:1px solid var(--borda)}.etapa{position:relative;padding:14px 18px}.etapa:before{content:"";position:absolute;left:-34px;top:17px;width:12px;height:12px;background:var(--sutil);border:2px solid var(--borda);border-radius:50%}.etapa.liberado:before{background:var(--acento);border-color:var(--fundo);box-shadow:0 0 0 2px var(--acento)}.etapa.concluido:before{background:var(--verde)}.etapa p{margin:5px 0}.mapa-acoes{font-size:.77rem}.mapa-acoes a{margin-left:auto}.outra-trilha{display:grid;gap:3px;padding:9px;border:1px solid var(--linha);border-radius:6px;margin:8px 0}.faixa-geral{margin-bottom:20px}.xp-grande{font-size:1.6rem}.regras-xp{font-size:.78rem;color:var(--muted);padding-left:18px}.evolucao{display:grid;justify-items:stretch}.evolucao .botao{justify-self:end}.modulo,.testes-nivel,.sumario,.animacao{margin:16px 0}.modulo table{width:100%;border-collapse:collapse}.modulo td,.modulo th{border:1px solid var(--borda);padding:8px;text-align:left}.modulo section{margin-bottom:24px}.navegacao{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.certificado{padding:32px;border:3px double var(--borda);text-align:center;margin:18px 0}.certificado-nome{font-size:1.6rem}.animacao .palco{min-height:5rem}.intro-bento{border:1px solid var(--linha);border-radius:8px;padding:12px;background:var(--sutil);margin:22px 0}.intro-bento p{margin:8px 0 0}.tour-painel{max-width:370px;margin:12px 0;background:var(--sutil);box-shadow:0 8px 24px #0004}.tour-painel h2{margin:6px 0}.tour-demo{display:flex;gap:6px;margin:8px 0}.tour-demo button{border:1px solid var(--borda);padding:4px 8px;border-radius:5px}.tour-demo [aria-pressed=true]{background:var(--acao);color:white}
+
+/* Aula premium (Change 00021): hierarquia, destaques e revisão em cartões. */
+.aula-layout{display:grid;gap:4px;align-items:start}
+.aula-layout>.aula{min-width:0}
+.sumario{padding:16px 18px}
+.sumario-titulo{font:600 .7rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumario ul{list-style:none;padding:0;margin:0}
+.sumario-modulo{margin-bottom:12px}
+.sumario-modulo:last-child{margin-bottom:0}
+.sumario-modulo>a{display:block;color:var(--texto);font-weight:600;line-height:1.35;padding:2px 0 6px}
+.sumario-secoes{display:flex;flex-wrap:wrap;gap:6px}
+.sumario-secoes a{display:block;font-size:.76rem;line-height:1.3;color:var(--texto-suave);border:1px solid var(--linha);border-radius:99px;padding:3px 10px}
+@media (hover:hover) and (pointer:fine){.sumario-secoes a:hover{border-color:var(--acento);color:var(--texto);text-decoration:none}}
+@media(min-width:1180px){
+ .aula-layout{grid-template-columns:250px minmax(0,1fr);gap:28px}
+ .aula-layout>.sumario{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain}
+ .sumario-secoes{display:block;margin:2px 0 4px}
+ .sumario-secoes a{border:0;border-left:2px solid var(--linha);border-radius:0;padding:4px 0 4px 12px}
+ @media (hover:hover) and (pointer:fine){.sumario-secoes a:hover{border-left-color:var(--acento)}}
+}
+
+.modulo{padding:clamp(20px,3.2vw,44px);margin:16px 0 24px;font-size:.95rem;line-height:1.7}
+.modulo-topo{padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--linha)}
+.modulo-topo h2{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.25;letter-spacing:-.03em;font-weight:700;margin-bottom:8px}
+.modulo .tempo{display:flex;align-items:center;gap:6px;font-size:.8rem;margin:0}
+.modulo .animacao{margin:0 0 30px}
+.modulo .secao{max-width:76ch;margin:0 0 34px}
+.modulo .secao:last-child{margin-bottom:0}
+.secao>h3{display:flex;align-items:center;gap:10px;font-size:1.06rem;letter-spacing:-.02em;margin-bottom:14px;color:var(--texto)}
+.secao>h3 .icone{color:var(--acento)}
+.secao p{color:var(--texto-suave)}
+.secao :is(p,li,dd) strong{color:var(--texto);font-weight:620}
+.lista-aula{list-style:none;padding:0}
+.lista-aula li{position:relative;padding-left:22px;margin-bottom:10px;color:var(--texto-suave)}
+.lista-aula li:last-child{margin-bottom:0}
+.lista-aula li::before{content:"";position:absolute;left:4px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--cor,var(--acento))}
+
+.destaque{--cor:var(--acento);padding:18px 22px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cor) 32%,var(--linha));
+ border-left:4px solid var(--cor);background:color-mix(in srgb,var(--cor) 7%,var(--superficie))}
+.destaque>h3 .icone{color:var(--cor)}
+.destaque-alerta{--cor:var(--ambar)}
+.destaque-dica{--cor:var(--verde)}
+.destaque :is(p,ul,dl):last-child{margin-bottom:0}
+
+.campos{display:grid;gap:12px;margin:0}
+.campo{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px}
+.campo dt{font:600 .7rem/1.9 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.campo dd{margin:0;color:var(--texto-suave)}
+.secao-caso .campos,.casos>li{padding:16px 18px;border:1px solid var(--linha);border-radius:12px;background:var(--sutil)}
+.casos{list-style:none;padding:0;display:grid;gap:12px;margin:0}
+
+.modulo table.conceitos{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--linha);border-radius:12px;overflow:hidden;font-size:.88rem}
+.conceitos caption{text-align:left;color:var(--muted);font-size:.8rem;padding-bottom:8px}
+.modulo .conceitos :is(th,td){border:0;border-bottom:1px solid var(--linha);padding:11px 14px;vertical-align:top;text-align:left}
+.conceitos thead th{background:var(--sutil);font:600 .7rem/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.conceitos tbody th{color:var(--texto);font-weight:620;white-space:nowrap}
+.conceitos td{color:var(--texto-suave)}
+.conceitos tbody tr:last-child :is(th,td){border-bottom:0}
+.secao-conceitos{max-width:none!important}
+
+.secao-revisao{max-width:none!important;padding-top:26px;border-top:1px solid var(--linha)}
+.revisao-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:18px}
+.revisao-meta p{margin:0;font-size:.84rem}
+.revisao-grupo{display:grid;gap:8px;margin-bottom:24px;max-width:92ch}
+.revisao-grupo:last-child{margin-bottom:0}
+.revisao-grupo h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:600 .72rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.contagem{border:1px solid var(--linha);background:var(--sutil);border-radius:99px;padding:0 8px;font-size:.68rem;color:var(--texto-suave)}
+.cartao-revisao{border:1px solid var(--linha);border-radius:12px;background:var(--superficie)}
+.cartao-revisao summary{list-style:none;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+ padding:14px 46px 14px 16px;color:var(--texto);font-weight:520;line-height:1.55;border-radius:12px}
+.cartao-revisao summary::-webkit-details-marker{display:none}
+.cartao-revisao summary::after{content:"";position:absolute;right:18px;top:19px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.cartao-revisao[open]>summary::after{transform:rotate(-135deg);top:23px}
+.cartao-revisao[open]{border-color:color-mix(in srgb,var(--acento) 45%,var(--linha));box-shadow:0 6px 18px #0000001a}
+@media (hover:hover) and (pointer:fine){.cartao-revisao:not([open]):hover{border-color:var(--borda)}}
+.selo-formato{font:600 .64rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acento);
+ background:color-mix(in srgb,var(--acento) 12%,transparent);border-radius:99px;padding:3px 8px}
+.resposta-revisao{margin:0 16px;padding:14px 0 16px;border-top:1px dashed var(--linha);color:var(--texto-suave)}
+.resposta-revisao>:last-child{margin-bottom:0}
+.resposta-revisao .resposta>strong,.rotulo-resposta{color:var(--verde);font-weight:650}
+.rotulo-resposta{margin-bottom:6px}
+.resposta-revisao .resposta{color:var(--texto)}
+.resposta-lista{padding-left:20px;color:var(--texto)}
+.resposta-lista li{margin-bottom:4px}
+.porque{font-size:.88rem}
+.porque>strong{color:var(--muted)!important}
+.pares{list-style:none;padding:0;display:grid;gap:6px}
+.pares li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--sutil)}
+.par-para{color:var(--texto);font-weight:600;padding-left:12px;border-left:2px solid var(--acento)}
+.afirmacao{padding:14px 16px}
+.afirmacao p{margin:0;color:var(--texto-suave)}
+
+@media(max-width:720px){
+ .modulo{font-size:.92rem}
+ .aula-layout>.sumario .sumario-secoes{display:none}
+ .destaque{padding:16px}
+ .campo{grid-template-columns:1fr;gap:2px}
+ .pares li{grid-template-columns:1fr;gap:4px}
+ .par-para{padding-left:10px}
+ .modulo table.conceitos,.conceitos tbody,.conceitos tr,.conceitos th,.conceitos td{display:block;width:auto}
+ .conceitos thead{display:none}
+ .conceitos tbody tr{border-bottom:1px solid var(--linha);padding:12px 14px}
+ .conceitos tbody tr:last-child{border-bottom:0}
+ .modulo .conceitos tbody :is(th,td){border:0;padding:2px 0;white-space:normal}
+ .conceitos td::before{content:attr(data-rotulo) ": ";font-weight:600;color:var(--muted)}
+}
+@media print{
+ .aula-layout{display:block}
+ .aula-layout>.sumario,.abrir-todas{display:none}
+ .cartao-revisao summary::after{display:none}
+ .cartao-revisao::details-content{content-visibility:visible;display:block}
+ .destaque,.cartao-revisao,.casos>li{break-inside:avoid}
+}
+/* Itens ainda em texto corrido: cartões mais densos até a curadoria. */
+.revisao-grupo:has(>.compacto){gap:6px}
+.cartao-revisao.compacto summary{padding:10px 42px 10px 14px;font-weight:480;font-size:.9rem;line-height:1.5}
+.cartao-revisao.compacto summary::after{top:15px}
+.cartao-revisao.compacto[open]>summary::after{top:19px}
+.afirmacao.compacto{padding:10px 14px}
+.afirmacao.compacto p{font-size:.9rem;line-height:1.55}

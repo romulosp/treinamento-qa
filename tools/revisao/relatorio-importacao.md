@@ -1,0 +1,371 @@
+# Relatório da importação (fonte: ironidesflj/ctfl-question-bank-ptbr, MIT)
+
+Importadas: 469 de 500. Quarentena: 7. Duplicadas das originais: 8. Inválidas: 0. Objetivo inferido sem revisão: 0. Revisadas à mão (gabarito e objetivo): 277. Descartadas na revisão: 16.
+
+## Por módulo
+- m01: 57
+- m02: 43
+- m03: 22
+- m04: 44
+- m05: 22
+- m06: 35
+- m07: 40
+- m08: 27
+- m09: 21
+- m10: 32
+- m11: 26
+- m12: 14
+- m13: 21
+- m14: 40
+- m15: 25
+
+## Quarentena
+- ch1-02: muito parecida com questão de exame oficial
+- ch2-24: caso de uso não faz parte do syllabus 4.0
+- ch4-61: muito parecida com questão de exame oficial
+- ch4-70: conteúdo complementar fora do syllabus 4.0
+- ch4-75: muito parecida com questão de exame oficial
+- ch4-81: conteúdo complementar fora do syllabus 4.0
+- ch5-50: muito parecida com questão de exame oficial
+
+## Descartadas por duplicar questão original (similaridade ≥ 0,80)
+- ch1-23 ≈ m02-q4 (0.85)
+- ch2-08 ≈ m04-q9 (0.85)
+- ch3-03 ≈ m05-q3 (0.83)
+- ch3-15 ≈ m06-q5 (1.0)
+- ch5-16 ≈ m13-q4 (0.88)
+- ch5-17 ≈ m13-q4 (0.93)
+- ch3-28 ≈ m05-q2 (0.88)
+- ch5-49 ≈ m13-q4 (0.84)
+
+## Parecidas com originais (0,60 a 0,80), mantidas
+- ch1-01 ≈ m01-q3 (0.72)
+- ch1-04 ≈ m04-q2 (0.62)
+- ch1-19 ≈ m11-q1 (0.67)
+- ch1-35 ≈ m05-q3 (0.62)
+- ch1-37 ≈ m05-q1 (0.61)
+- ch2-01 ≈ m03-q11 (0.65)
+- ch2-04 ≈ m03-q9 (0.76)
+- ch2-11 ≈ m05-q5 (0.7)
+- ch2-13 ≈ m04-q2 (0.63)
+- ch2-14 ≈ m01-q1 (0.64)
+- ch2-15 ≈ m04-q5 (0.67)
+- ch2-21 ≈ m04-q5 (0.65)
+- ch3-01 ≈ m05-q3 (0.69)
+- ch3-02 ≈ m05-q5 (0.74)
+- ch3-04 ≈ m05-q1 (0.69)
+- ch3-05 ≈ m06-q1 (0.67)
+- ch3-06 ≈ m06-q9 (0.61)
+- ch3-20 ≈ m11-q10 (0.62)
+- ch4-03 ≈ m07-q3 (0.71)
+- ch4-06 ≈ m07-q4 (0.75)
+- ch4-09 ≈ m06-q6 (0.7)
+- ch4-12 ≈ m08-q1 (0.68)
+- ch4-20 ≈ m09-q14 (0.72)
+- ch4-23 ≈ m08-q7 (0.78)
+- ch4-24 ≈ m09-q4 (0.71)
+- ch4-33 ≈ m09-q6 (0.65)
+- ch4-38 ≈ m09-q14 (0.72)
+- ch4-41 ≈ m01-q14 (0.61)
+- ch5-09 ≈ m12-q1 (0.71)
+- ch5-14 ≈ m13-q1 (0.77)
+- ch5-20 ≈ m02-q9 (0.63)
+- ch5-21 ≈ m14-q1 (0.66)
+- ch5-22 ≈ m01-q1 (0.7)
+- ch5-25 ≈ m14-q2 (0.62)
+- ch5-26 ≈ m14-q5 (0.64)
+- ch5-30 ≈ m11-q4 (0.65)
+- ch6-03 ≈ m15-q4 (0.65)
+- ch6-04 ≈ m15-q2 (0.66)
+- ch1-50 ≈ m01-q1 (0.6)
+- ch3-35 ≈ m05-q10 (0.79)
+- ch3-36 ≈ m06-q9 (0.61)
+- ch4-78 ≈ m04-q3 (0.62)
+- ch4-82 ≈ m08-q5 (0.64)
+- ch5-53 ≈ m14-q9 (0.65)
+- ch5-54 ≈ m14-q2 (0.68)
+- ch6-11 ≈ m15-q1 (0.76)
+- ch5-82 ≈ m11-q3 (0.75)
+
+## Descartadas na revisão de gabarito e syllabus
+- ch2-18: enunciado ambíguo, sem resposta única defensável
+- ch2-23: estratégias de integração big-bang/top-down/bottom-up não fazem parte do syllabus 4.0
+- ch3-18: critérios de entrada de revisão não são conteúdo do syllabus 4.0
+- ch3-20: critério de saída por densidade de defeitos não consta no syllabus 4.0
+- ch4-37: enunciado ambíguo: o número de transições inválidas depende dos eventos, que não foram informados
+- ch4-52: cobertura switch-1 não consta no syllabus 4.0
+- ch5-02: estratégia de teste não faz parte do syllabus 4.0 (só abordagem)
+- ch6-05: seleção de ferramentas e prova de conceito não fazem parte do syllabus 4.0
+- ch6-06: projeto piloto para ferramentas não faz parte do syllabus 4.0
+- ch6-10: critérios de seleção de ferramentas não fazem parte do syllabus 4.0
+- ch3-26: a descrição é do líder da revisão e a resposta marcada é moderador; sem alternativa correta inequívoca
+- ch5-48: plano de teste mestre não faz parte do syllabus 4.0
+- ch5-57: tipos de estratégia (analítica, metódica, reativa) não fazem parte do syllabus 4.0
+- ch5-61: KPI não faz parte do syllabus 4.0
+- ch5-62: plano mestre versus planos por nível não faz parte do syllabus 4.0
+- ch6-15: seleção de ferramentas e avaliação de fornecedor não fazem parte do syllabus 4.0
+
+## Objetivo corrigido na revisão (antes → depois)
+- ch1-01: sem objetivo → FL-1.2.3
+- ch1-03: sem objetivo → FL-1.1.2
+- ch1-04: sem objetivo → FL-1.2.1
+- ch1-05: sem objetivo → FL-1.2.2
+- ch1-06: sem objetivo → FL-1.2.3
+- ch1-07: sem objetivo → FL-1.3.1
+- ch1-08: sem objetivo → FL-1.3.1
+- ch1-09: sem objetivo → FL-1.3.1
+- ch1-10: sem objetivo → FL-1.3.1
+- ch1-11: sem objetivo → FL-1.3.1
+- ch1-12: sem objetivo → FL-1.3.1
+- ch1-13: sem objetivo → FL-1.3.1
+- ch1-14: sem objetivo → FL-1.3.1
+- ch1-15: sem objetivo → FL-1.4.1
+- ch1-16: sem objetivo → FL-1.4.1
+- ch1-17: sem objetivo → FL-1.4.1
+- ch1-18: sem objetivo → FL-1.4.1
+- ch1-19: sem objetivo → FL-1.4.1
+- ch1-20: sem objetivo → FL-1.4.1
+- ch1-21: sem objetivo → FL-1.4.1
+- ch1-22: sem objetivo → FL-1.4.3
+- ch1-24: sem objetivo → FL-1.5.3
+- ch1-25: sem objetivo → FL-1.5.1
+- ch1-26: sem objetivo → FL-1.5.2
+- ch1-27: sem objetivo → FL-1.5.3
+- ch1-28: sem objetivo → FL-1.5.3
+- ch1-29: sem objetivo → FL-1.5.3
+- ch1-30: sem objetivo → FL-1.4.4
+- ch1-31: sem objetivo → FL-1.4.5
+- ch1-32: sem objetivo → FL-1.4.1
+- ch1-33: sem objetivo → FL-1.1.1
+- ch1-34: sem objetivo → FL-1.5.1
+- ch1-35: sem objetivo → FL-1.1.1
+- ch1-36: sem objetivo → FL-1.5.1
+- ch1-37: sem objetivo → FL-2.1.5
+- ch1-38: sem objetivo → FL-1.2.3
+- ch1-39: sem objetivo → FL-1.4.3
+- ch1-40: sem objetivo → FL-1.3.1
+- ch2-01: sem objetivo → FL-2.1.1
+- ch2-02: sem objetivo → FL-2.1.5
+- ch2-03: sem objetivo → FL-2.1.3
+- ch2-04: sem objetivo → FL-2.1.6
+- ch2-05: sem objetivo → FL-2.2.1
+- ch2-06: sem objetivo → FL-2.2.1
+- ch2-07: sem objetivo → FL-2.2.1
+- ch2-09: sem objetivo → FL-2.2.1
+- ch2-10: sem objetivo → FL-2.2.2
+- ch2-11: sem objetivo → FL-2.2.2
+- ch2-12: sem objetivo → FL-2.2.2
+- ch2-13: sem objetivo → FL-2.2.3
+- ch2-14: sem objetivo → FL-2.2.3
+- ch2-15: sem objetivo → FL-2.3.1
+- ch2-16: sem objetivo → FL-2.1.3
+- ch2-17: sem objetivo → FL-2.1.3
+- ch2-19: sem objetivo → FL-2.2.1
+- ch2-20: sem objetivo → FL-2.2.1
+- ch2-21: sem objetivo → FL-2.3.1
+- ch2-22: sem objetivo → FL-2.2.1
+- ch2-25: sem objetivo → FL-2.1.4
+- ch3-01: sem objetivo → FL-3.1.3
+- ch3-02: sem objetivo → FL-3.1.1
+- ch3-04: sem objetivo → FL-3.1.3
+- ch3-05: sem objetivo → FL-3.2.1
+- ch3-06: sem objetivo → FL-3.2.2
+- ch3-07: sem objetivo → FL-3.2.3
+- ch3-08: sem objetivo → FL-3.2.3
+- ch3-09: sem objetivo → FL-3.2.3
+- ch3-10: sem objetivo → FL-3.2.4
+- ch3-11: sem objetivo → FL-3.2.4
+- ch3-12: sem objetivo → FL-3.2.4
+- ch3-13: sem objetivo → FL-3.2.4
+- ch3-14: sem objetivo → FL-3.2.5
+- ch3-16: sem objetivo → FL-3.1.2
+- ch3-17: sem objetivo → FL-3.1.1
+- ch3-19: sem objetivo → FL-3.2.5
+- ch3-21: sem objetivo → FL-3.2.3
+- ch3-22: sem objetivo → FL-3.2.4
+- ch3-23: sem objetivo → FL-3.1.2
+- ch3-24: sem objetivo → FL-3.2.4
+- ch3-25: sem objetivo → FL-3.2.5
+- ch4-01: sem objetivo → FL-4.1.1
+- ch4-02: sem objetivo → FL-4.2.1
+- ch4-03: sem objetivo → FL-4.2.1
+- ch4-04: sem objetivo → FL-4.2.1
+- ch4-05: sem objetivo → FL-4.2.2
+- ch4-06: sem objetivo → FL-4.2.2
+- ch4-07: sem objetivo → FL-4.2.2
+- ch4-08: sem objetivo → FL-4.2.2
+- ch4-09: sem objetivo → FL-4.2.3
+- ch4-10: sem objetivo → FL-4.2.3
+- ch4-11: sem objetivo → FL-4.2.3
+- ch4-12: sem objetivo → FL-4.2.3
+- ch4-13: sem objetivo → FL-4.2.4
+- ch4-14: sem objetivo → FL-4.2.4
+- ch4-15: sem objetivo → FL-4.2.4
+- ch4-16: sem objetivo → FL-4.2.4
+- ch4-17: sem objetivo → FL-4.1.1
+- ch4-18: sem objetivo → FL-4.1.1
+- ch4-19: sem objetivo → FL-4.3.1
+- ch4-20: sem objetivo → FL-4.3.1
+- ch4-21: sem objetivo → FL-4.3.2
+- ch4-22: sem objetivo → FL-4.3.2
+- ch4-23: sem objetivo → FL-4.3.3
+- ch4-24: sem objetivo → FL-4.3.3
+- ch4-25: sem objetivo → FL-4.4.1
+- ch4-26: sem objetivo → FL-4.4.2
+- ch4-27: sem objetivo → FL-4.4.3
+- ch4-28: sem objetivo → FL-4.4.1
+- ch4-29: sem objetivo → FL-4.5.1
+- ch4-30: sem objetivo → FL-4.5.2
+- ch4-31: sem objetivo → FL-4.5.3
+- ch4-32: sem objetivo → FL-4.1.1
+- ch4-33: sem objetivo → FL-4.1.1
+- ch4-34: sem objetivo → FL-4.2.2
+- ch4-35: sem objetivo → FL-4.2.3
+- ch4-36: sem objetivo → FL-4.2.3
+- ch4-38: sem objetivo → FL-4.3.1
+- ch4-39: sem objetivo → FL-4.3.2
+- ch4-40: sem objetivo → FL-4.2.2
+- ch4-41: sem objetivo → FL-4.2.1
+- ch4-42: sem objetivo → FL-4.2.4
+- ch4-43: sem objetivo → FL-4.2.4
+- ch4-44: sem objetivo → FL-4.2.1
+- ch4-45: sem objetivo → FL-4.3.3
+- ch4-46: sem objetivo → FL-4.4.1
+- ch4-47: sem objetivo → FL-4.4.2
+- ch4-48: sem objetivo → FL-4.4.3
+- ch4-49: sem objetivo → FL-4.5.3
+- ch4-50: sem objetivo → FL-4.2.3
+- ch4-51: sem objetivo → FL-4.2.2
+- ch4-53: sem objetivo → FL-4.2.2
+- ch4-54: sem objetivo → FL-4.3.3
+- ch4-55: sem objetivo → FL-4.4.1
+- ch5-01: sem objetivo → FL-5.1.1
+- ch5-03: sem objetivo → FL-5.1.3
+- ch5-04: sem objetivo → FL-5.1.3
+- ch5-05: sem objetivo → FL-5.1.3
+- ch5-06: sem objetivo → FL-5.1.4
+- ch5-07: sem objetivo → FL-5.1.4
+- ch5-08: sem objetivo → FL-5.1.4
+- ch5-09: sem objetivo → FL-5.1.5
+- ch5-10: sem objetivo → FL-5.1.5
+- ch5-11: sem objetivo → FL-5.1.6
+- ch5-12: sem objetivo → FL-5.1.7
+- ch5-13: sem objetivo → FL-5.2.1
+- ch5-14: sem objetivo → FL-5.2.1
+- ch5-15: sem objetivo → FL-5.2.2
+- ch5-18: sem objetivo → FL-5.2.4
+- ch5-19: sem objetivo → FL-5.2.3
+- ch5-20: sem objetivo → FL-5.2.4
+- ch5-21: sem objetivo → FL-5.3.1
+- ch5-22: sem objetivo → FL-5.3.1
+- ch5-23: sem objetivo → FL-5.3.2
+- ch5-24: sem objetivo → FL-5.3.2
+- ch5-25: sem objetivo → FL-5.4.1
+- ch5-26: sem objetivo → FL-5.5.1
+- ch5-27: sem objetivo → FL-5.5.1
+- ch5-28: sem objetivo → FL-5.2.1
+- ch5-29: sem objetivo → FL-5.2.1
+- ch5-30: sem objetivo → FL-5.1.4
+- ch5-31: sem objetivo → FL-5.1.4
+- ch5-32: sem objetivo → FL-5.1.6
+- ch5-33: sem objetivo → FL-5.1.7
+- ch5-34: sem objetivo → FL-5.1.7
+- ch5-35: sem objetivo → FL-5.5.1
+- ch5-36: sem objetivo → FL-5.4.1
+- ch5-37: sem objetivo → FL-5.3.1
+- ch5-38: sem objetivo → FL-5.5.1
+- ch5-39: sem objetivo → FL-5.3.2
+- ch5-40: sem objetivo → FL-5.2.4
+- ch5-41: sem objetivo → FL-5.3.3
+- ch5-42: sem objetivo → FL-5.1.5
+- ch5-43: sem objetivo → FL-2.3.1
+- ch5-44: sem objetivo → FL-5.1.3
+- ch5-45: sem objetivo → FL-5.4.1
+- ch6-01: sem objetivo → FL-6.1.1
+- ch6-02: sem objetivo → FL-6.2.1
+- ch6-03: sem objetivo → FL-6.2.1
+- ch6-04: sem objetivo → FL-6.2.1
+- ch6-07: sem objetivo → FL-6.1.1
+- ch6-08: sem objetivo → FL-6.2.1
+- ch6-09: sem objetivo → FL-6.2.1
+- ch1-41: sem objetivo → FL-1.3.1
+- ch1-42: sem objetivo → FL-1.2.3
+- ch1-43: sem objetivo → FL-1.2.3
+- ch1-44: sem objetivo → FL-1.2.3
+- ch1-45: sem objetivo → FL-1.2.3
+- ch1-46: sem objetivo → FL-1.2.3
+- ch1-47: sem objetivo → FL-1.2.3
+- ch1-48: sem objetivo → FL-1.1.2
+- ch1-49: sem objetivo → FL-1.1.2
+- ch1-50: sem objetivo → FL-1.1.1
+- ch1-51: sem objetivo → FL-1.1.1
+- ch1-52: sem objetivo → FL-1.3.1
+- ch1-53: sem objetivo → FL-1.3.1
+- ch1-54: sem objetivo → FL-1.3.1
+- ch1-55: sem objetivo → FL-1.3.1
+- ch1-56: sem objetivo → FL-1.3.1
+- ch1-57: sem objetivo → FL-1.4.3
+- ch1-58: sem objetivo → FL-2.3.1
+- ch1-59: sem objetivo → FL-1.5.1
+- ch1-60: sem objetivo → FL-1.5.1
+- ch2-26: sem objetivo → FL-2.2.1
+- ch2-27: sem objetivo → FL-2.3.1
+- ch2-28: sem objetivo → FL-2.1.1
+- ch2-29: sem objetivo → FL-2.1.1
+- ch2-30: sem objetivo → FL-2.1.1
+- ch2-31: sem objetivo → FL-2.2.1
+- ch2-32: sem objetivo → FL-2.2.3
+- ch2-33: sem objetivo → FL-2.2.1
+- ch2-34: sem objetivo → FL-2.2.2
+- ch2-35: sem objetivo → FL-2.2.2
+- ch2-36: sem objetivo → FL-2.2.3
+- ch2-37: sem objetivo → FL-2.3.1
+- ch2-38: sem objetivo → FL-2.3.1
+- ch3-27: sem objetivo → FL-3.1.2
+- ch3-29: sem objetivo → FL-3.1.1
+- ch3-30: sem objetivo → FL-3.2.1
+- ch3-31: sem objetivo → FL-3.2.1
+- ch3-32: sem objetivo → FL-3.2.3
+- ch3-33: sem objetivo → FL-3.2.3
+- ch3-34: sem objetivo → FL-3.1.2
+- ch3-35: sem objetivo → FL-3.1.3
+- ch3-36: sem objetivo → FL-3.2.2
+- ch3-37: sem objetivo → FL-3.2.4
+- ch3-38: sem objetivo → FL-3.2.4
+- ch4-56: sem objetivo → FL-4.2.1
+- ch4-57: sem objetivo → FL-4.2.2
+- ch4-58: sem objetivo → FL-4.1.1
+- ch4-59: sem objetivo → FL-4.4.1
+- ch4-60: sem objetivo → FL-4.1.1
+- ch4-62: sem objetivo → FL-4.2.1
+- ch4-63: sem objetivo → FL-4.2.1
+- ch4-64: sem objetivo → FL-4.2.2
+- ch4-65: sem objetivo → FL-4.2.2
+- ch4-66: sem objetivo → FL-4.2.3
+- ch4-67: sem objetivo → FL-4.2.3
+- ch4-68: sem objetivo → FL-4.2.4
+- ch4-69: sem objetivo → FL-4.2.4
+- ch4-71: sem objetivo → FL-4.3.1
+- ch4-72: sem objetivo → FL-4.3.2
+- ch4-73: sem objetivo → FL-4.4.2
+- ch4-74: sem objetivo → FL-4.4.3
+- ch4-76: sem objetivo → FL-4.4.1
+- ch4-77: sem objetivo → FL-4.2.3
+- ch4-78: sem objetivo → FL-4.4.2
+- ch4-79: sem objetivo → FL-4.2.3
+- ch4-80: sem objetivo → FL-4.2.4
+- ch4-82: sem objetivo → FL-4.3.1
+- ch5-46: sem objetivo → FL-5.5.1
+- ch5-51: FL-5.2.1 → FL-5.2.2
+- ch5-55: FL-5.1.1 → FL-1.4.5
+- ch5-56: FL-5.1.2 → FL-5.1.3
+- ch5-58: FL-5.2.2 → FL-5.2.1
+- ch5-59: FL-5.3.2 → FL-1.4.1
+- ch6-11: sem objetivo → FL-6.1.1
+- ch6-12: sem objetivo → FL-6.2.1
+- ch6-13: sem objetivo → FL-6.1.1
+- ch6-14: sem objetivo → FL-6.1.1
+- ch5-68: FL-5.2.3 → FL-5.2.4
+- ch3-43: FL-3.1.3 → FL-3.1.2
+
+## Objetivo inferido por similaridade e ainda sem revisão

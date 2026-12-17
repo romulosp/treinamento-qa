@@ -1,0 +1,69 @@
+/* Caderno e desafio */
+.cad-intro p, .des-intro p, .des-principal p, .cad-paineis p, .des-seq p { margin: 6px 0 0; }
+.cad-contagens { display: grid; gap: 16px; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 24px 0; }
+.cad-contagens .cad-legenda { font-size: .94rem; margin: 0; }
+.cad-numero { display: block; font-size: 2rem; line-height: 1.25; margin: 12px 0 5px; }
+.cad-contagens .suave, .cad-paineis .suave, .des-seq p, .des-paineis aside .suave { font-size: .82rem; }
+.cad-paineis, .cad-paineis aside { align-items: start; }
+.cad-paineis h2, .des-paineis h2 { margin: 0; }
+.cad-filtros button { border: 0; background: transparent; padding: 7px 3px; font: inherit; color: var(--texto-suave); cursor: pointer; }
+@media (hover:hover) and (pointer:fine){.cad-filtros button:hover { text-decoration: underline; }}
+.cad-filtros button[aria-pressed="true"] { color: var(--acento); font-weight: 600; }
+.cad-filtros button[aria-pressed="true"]::before { content: '[ '; }
+.cad-filtros button[aria-pressed="true"]::after { content: ' ]'; }
+.cad-filtros select { max-width: 100%; }
+.cad-itens { margin-top: 16px; display: grid; gap: 12px; }
+.cad-item { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 20px; }
+.cad-item, .des-meta, .des-numeros > div, .des-xp, .des-calendario li {
+  border-radius: 8px; background: var(--sutil); border: 1px solid var(--linha); padding: 16px;
+}
+.cad-info, .cad-item { min-width: 0; }
+.cad-info .chip { font-size: .72rem; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.cad-enunciado { font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cad-pontos { display: flex; gap: 6px; margin-top: 5px; }
+.cad-pontos i { border: 1px solid var(--borda); width: 12px; height: 12px; border-radius: 50%; }
+.cad-pontos i.dominado { background: var(--verde); border-color: var(--verde); }
+.cad-paineis aside .botao { width: 100%; margin-top: 16px; }
+.cad-vazio { padding: 20px 0; }
+#ajuda-caderno { margin-top: 16px; }
+.des-paineis { margin-top: 26px; }
+.des-principal .des-titulo { padding-bottom: 20px; border-bottom: 1px solid var(--linha); margin-bottom: 28px; }
+.des-principal h2 { font-size: clamp(1.3rem,2.2vw,1.75rem); }
+.des-principal .botao { width: 100%; min-height: 52px; font-size: 1rem; margin-bottom: 16px; }
+.des-principal .des-meta { padding: 22px; display: grid; gap: 18px; margin: 30px 0; color: var(--texto-suave); }
+.des-meta strong:not(.ambar,.verde) { color: var(--texto); }
+.des-seq .des-calendario { list-style: none; padding: 0; margin: 20px 0; }
+.des-calendario, .des-grafico { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; }
+.des-calendario li { padding: 7px 0; text-align: center; font-size: .73rem; color: var(--texto-suave); }
+.des-calendario .des-hoje { color: var(--ambar); border-color: currentColor; }
+.des-circulo { margin: 8px auto; display: grid; place-content: center; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--borda); }
+.des-hoje .des-circulo { border: 2px solid currentColor; }
+.des-feito .des-circulo { background: var(--verde); color: var(--fundo); font-weight: 800; border: 0; }
+.des-numeros { margin: 16px 0 10px; display: grid; gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.des-semana .des-numeros > div, .des-semana .des-xp { padding: 12px; }
+.des-semana strong { font-size: 1.35rem; display: block; }
+.des-semana .des-xp { gap: 12px; }
+.des-grafico { flex: 1 0 150px; height: 66px; color: var(--texto-suave); font-size: .63rem; text-align: center; }
+.des-grafico div { display: grid; grid-template-rows: 1fr auto; align-items: end; gap: 5px; }
+.des-grafico i { display: block; border-radius: 4px 4px 0 0; }
+.des-barra { background: var(--verde); min-height: 2px; }
+.des-falta { height: 100%; border: 1px dashed var(--borda); }
+@media (min-width: 960px) {
+  .des-paineis.divisao, .cad-paineis.divisao { grid-template-columns: minmax(0,2fr) minmax(344px,1fr); }
+}
+@media (max-width: 959px) {
+  .cad-contagens { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .des-paineis.divisao, .cad-paineis.divisao { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  .cad-item { grid-template-columns: auto 1fr; gap: 12px; justify-items: start; }
+  .cad-info { grid-column: 1 / -1; }
+  .cad-contagens { gap: 10px; }
+  .cad-contagens .bento { padding: 12px; }
+  .des-calendario { gap: 2px; }
+  .des-calendario li { font-size: .63rem; }
+  .des-circulo { width: 19px; height: 19px; }
+  .des-principal .des-meta { padding: 12px; }
+}
+
+.guias-filtros{margin:18px 0}.guias-filtros button,.guias-limpar{border:1px solid var(--borda);border-radius:8px;padding:7px 12px}.guias-filtros [aria-pressed=true]{background:var(--acao);color:white}.guia-card{margin-bottom:16px}.guias-painel input,.lab input,.lab textarea{display:block;width:100%;margin:6px 0 12px}.particoes{display:grid;grid-template-columns:1fr 1.6fr 1fr;margin:14px 0}.particoes:empty{display:none}.particoes span{text-align:center;padding:14px 5px;color:#061219;font-weight:650}.particoes .valida{background:#10b981}.particoes .invalida{background:#f59e0b}.resultado-lab{padding-left:20px;margin-bottom:0}

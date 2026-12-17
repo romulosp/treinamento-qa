@@ -1,0 +1,55 @@
+#cabecalho{position:sticky;top:0;z-index:40;background:var(--superficie);border-bottom:1px solid var(--linha)}
+.cabecalho-int{display:flex;align-items:center;gap:14px;max-width:1600px;margin:auto;min-height:64px;padding:0 24px}
+.marca,.assinatura{display:inline-flex;align-items:center;gap:7px;color:var(--texto);font-size:1.28rem;letter-spacing:-.045em;font-weight:740;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.marca:hover,.xp-topo:hover{text-decoration:none}}
+.cabecalho-int nav{margin:0 auto}
+.menu{display:flex;align-items:center;padding:0;margin:0;list-style:none;gap:2px}
+.menu a,.menu button{display:flex;align-items:center;padding:8px clamp(6px,.68vw,13px);border-radius:7px;font-weight:500;color:var(--texto-suave);font-size:.815rem;white-space:nowrap}
+.menu [aria-current]{background:var(--hover);color:var(--texto);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.menu a:hover,.menu button:hover,.abre-menu:hover{background:var(--hover);color:var(--texto);text-decoration:none}}
+.menu [aria-current]{font-weight:620}
+.aba-novidades,.abre-menu{display:none}
+.ajuda-topo{color:var(--muted)}
+.xp-topo,.tema{white-space:nowrap;display:flex;align-items:center;border:1px solid var(--linha);border-radius:8px;background:var(--sutil);height:38px}
+.xp-topo{flex-direction:column;align-items:stretch;justify-content:center;padding:5px 10px;font-size:.7rem;gap:4px;line-height:1.1;color:var(--texto-suave)}
+.xp-topo progress{height:4px;background:var(--hover)}
+.tema{font-size:.77rem;font-weight:550}
+.tema button,.todos-temas,.abre-menu,.fechar-sobre{display:inline-flex;align-items:center;gap:6px;padding:8px}
+.todos-temas{position:relative;padding-left:2px}
+.todos-temas select{position:absolute;inset:0;min-width:100%;opacity:0}
+.todos-temas:focus-within{outline:2px solid var(--acento)}
+.abre-menu{display:none}
+:is(#sobre,#contribua){width:min(450px,94vw);border:1px solid var(--linha);border-radius:16px;background:var(--superficie);color:var(--texto);padding:22px;box-shadow:0 20px 80px #0005;text-align:center}
+:is(#sobre,#contribua)::backdrop{background:#050816aa;backdrop-filter:blur(4px)}
+:is(#sobre,#contribua) h2{margin:0}
+.assinatura{font-size:1.6rem;margin:10px 0 20px}
+.rodape-int{font-size:.85rem}
+.rodape-int p{margin-bottom:16px}
+.rodape-int a{text-decoration:underline}
+.rodape-int .pix{display:block;user-select:all;font:650 1.1rem var(--mono);color:var(--texto);background:var(--sutil);border-radius:8px;padding:12px;margin:10px auto;width:fit-content}
+#rodape{border-top:1px solid var(--linha);padding:17px 24px}
+.rodape-bento{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-size:.75rem;color:var(--muted)}
+.rodape-bento a{color:inherit}
+.rodape-bento .somente-local{margin-right:12px}
+@media(max-width:1460px){.cabecalho-int{gap:8px;padding-inline:16px}.menu a,.menu button{font-size:.765rem;padding-inline:7px}.marca{font-size:1.1rem}}
+@media(max-width:1320px){
+ .cabecalho-int nav{order:5;margin:0}.marca{margin-right:auto}
+ .abre-menu{display:inline-flex}
+ .menu{display:none;position:absolute;right:12px;top:calc(100% + 4px);background:var(--superficie);padding:10px;width:min(320px,94vw);border:1px solid var(--linha);border-radius:12px;box-shadow:0 20px 50px #0004;max-height:78vh;overflow:auto}
+ .menu[data-aberto="true"],.aba-novidades{display:block}
+ .menu button,.menu a{width:100%;text-align:left;font-size:.92rem;padding:10px}
+ .menu .ajuda-topo:after{content:"Tour guiado"}
+}
+@media(max-width:720px){.nome-faixa,.rapido span:not(.icone){display:none}.cabecalho-int{gap:6px;padding:0 12px}.xp-topo{padding-inline:6px}}
+@media(max-width:430px){.cabecalho-int{padding:0 8px;gap:4px}.marca{font-size:1rem;gap:3px}.abre-menu{padding:7px}.tema button{padding:6px}.todos-temas{padding-inline:3px}.xp-topo{font-size:.64rem}}
+@media(max-width:355px){.xp-topo{display:none}}
+@media print{#cabecalho,#rodape{display:none}}
+
+#contribua .rodape-int{padding-top:18px}
+@media (hover:hover) and (pointer:fine){.abrir-contribua:hover{text-decoration:underline}}
+
+.pix-controles{display:grid;justify-items:center;gap:10px}
+.pix-controles img{display:block;max-width:100%;height:auto;background:white;border-radius:4px}
+.pix-controles textarea{width:100%;font:500 .75rem/1.4 var(--mono);resize:vertical}
+.pix-controles p:empty{display:none}
+.rodape-int .pix-controles{margin-bottom:16px}
