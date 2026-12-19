@@ -10,6 +10,10 @@
   var versao = usar('versao', '../config/versao');
 
   var HISTORICO = [
+    ['1.1.0 · 17/12/2026', [
+      'O módulo 0 do CTFL 4.0 ("Antes de começar") não tem mais teste: basta tocar em "Concluí a leitura" para liberar o nível 1.',
+      'As questões desse módulo continuam nos simulados e no desafio do dia.'
+    ]],
     ['1.0.0 · 17/12/2026', [
       'Primeira versão estável do treinamento, com as quatro trilhas completas: CTFL, CTFL-AcT, CTAL-ATT e CT-GenAI.',
       'Novas questões nas trilhas e a seção "Tudo o que o teste cobra" em cada módulo. A revisão da M01 virou cartões com resposta oculta.'

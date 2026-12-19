@@ -40,5 +40,7 @@ test('as páginas de prática mostram conteúdo de verdade', () => {
   Object.keys(esperado).forEach((p) => assert.match(abrir(p).texto, esperado[p], p));
   assert.match(abrir('laboratorio.html', '?trilha=ctfl').texto, /Partição de equivalência/);
   assert.match(abrir('quiz.html', '?trilha=ctfl').texto, /Simulado completo/);
-  assert.match(abrir('nivel.html', '?trilha=ctfl&n=0').texto, /Teste para concluir o nível 0/);
+  const n0 = abrir('nivel.html', '?trilha=ctfl&n=0').texto;
+  assert.match(n0, /Conclua a leitura do nível 0/);
+  assert.doesNotMatch(n0, /Teste para concluir o nível 0/);
 });

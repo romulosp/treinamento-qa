@@ -35,9 +35,10 @@
       var k = p.modulos.join(',');
       if (!vencedoras[k] || PESO[p.tipo] > PESO[vencedoras[k].tipo]) { vencedoras[k] = p; }
     });
+    // Módulo "semTeste" (orientação) conclui pela leitura e não tem etapa de teste.
     var etapas = ms.map(function (m, i) {
-      return etapa('teste-' + m.id, 'teste', 'Teste do módulo ' + m.titulo, [m], TESTE_QUESTOES, i + 1);
-    }).concat(Object.keys(vencedoras).map(function (k) { return vencedoras[k]; }));
+      return m.semTeste ? null : etapa('teste-' + m.id, 'teste', 'Teste do módulo ' + m.titulo, [m], TESTE_QUESTOES, i + 1);
+    }).filter(Boolean).concat(Object.keys(vencedoras).map(function (k) { return vencedoras[k]; }));
     var ordemTipo = { teste: 0, prova3: 1, prova6: 2, metade: 3, final: 4 };
     return etapas.sort(function (a, b) { return a.pos - b.pos || ordemTipo[a.tipo] - ordemTipo[b.tipo]; });
   }

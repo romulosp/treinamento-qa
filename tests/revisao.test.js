@@ -130,3 +130,68 @@ test('RF-05: a M01 usa cartões estruturados e pontos-chave curtos', () => {
   assert.deepStrictEqual([...new Set(mod.revisao.map((c) => c.grupo.slice(0, 3)))], ['1.1', '1.2', '1.3']);
   mod.pontos.forEach((p) => assert.ok(p.length <= 200, p));
 });
+
+// Change 00023: cartões enriquecidos e "Confira se entendeu" ao longo da aula.
+const RICO = { grupo: '1.1 Objetivos', tipo: 'escolha', pergunta: 'O que é objeto de teste?', resposta: 'O item testado.',
+  porque: 'Qualquer produto de trabalho.', exemplo: 'O manual também.', armadilha: 'Só o código.', rever: 'oque', confira: 'oque' };
+
+test('AC-06: exemplo, armadilha, rever e confira são válidos e apontam para seções da aula', () => {
+  assert.ok(M.cartaoOk(RICO));
+  assert.ok(M.validarModulo(F.modulo('m1', { revisao: [RICO] })).ok);
+  [{ exemplo: '<b>' }, { armadilha: 3 }, { rever: 'Oque' }, { confira: '' }].forEach((x) => {
+    assert.strictEqual(M.cartaoOk(Object.assign({}, RICO, x)), false, JSON.stringify(x));
+  });
+  ['revisao', 'inexistente', 'veja'].forEach((chave) => {
+    const r = M.validarModulo(F.modulo('m1', { revisao: [Object.assign({}, RICO, { rever: chave })] }));
+    assert.strictEqual(r.ok, false, chave);
+    assert.match(r.problemas.join(' '), /aponta para a seção inexistente/);
+    assert.strictEqual(M.validarModulo(F.modulo('m1', { revisao: [Object.assign({}, RICO, { confira: chave })] })).ok, false, chave);
+  });
+  const demais = Array.from({ length: M.MAX_CONFIRA + 1 }, () => RICO);
+  assert.match(M.validarModulo(F.modulo('m1', { revisao: demais })).problemas.join(' '), /mais de 3 cartões/);
+  assert.ok(M.validarModulo(F.modulo('m1', { revisao: [null].concat([RICO]) })).ok === false);
+});
+
+test('AC-06: o cartão mostra exemplo, armadilha e o link para a seção da aula', () => {
+  const doc = new Doc(); const ponto = doc.createElement('div');
+  Aula.modulo(doc, ponto, F.modulo('m1', { revisao: [RICO, CARTOES[0]] }));
+  const secao = ponto.achar((n) => n.attrs.id === 'm1-revisao')[0];
+  assert.match(secao.textContent, /No dia a dia: O manual também\./);
+  assert.match(secao.textContent, /Armadilha da prova: Só o código\./);
+  const link = secao.porClasse('rever-na-aula')[0].porTag('a')[0];
+  assert.strictEqual(link.attrs.href, '#m1-oque');
+  assert.ok(ponto.achar((n) => n.attrs.id === 'm1-oque').length);
+  assert.match(link.textContent, /Rever na aula: O que é/);
+  assert.strictEqual(secao.porClasse('rever-na-aula').length, 1);
+  assert.strictEqual(secao.porClasse('nota-revisao').length, 2);
+});
+
+test('AC-07: o cartão também aparece em "Confira se entendeu", logo depois da seção, sem o link', () => {
+  const doc = new Doc(); const ponto = doc.createElement('div');
+  Aula.modulo(doc, ponto, F.modulo('m1', { revisao: [RICO, CARTOES[0]] }));
+  const oque = ponto.achar((n) => n.attrs.id === 'm1-oque')[0];
+  const bloco = oque.porClasse('confira');
+  assert.strictEqual(bloco.length, 1);
+  assert.match(bloco[0].textContent, /Confira se entendeu/);
+  assert.strictEqual(bloco[0].porTag('details').length, 1);
+  assert.match(bloco[0].textContent, /Armadilha da prova/);
+  assert.strictEqual(bloco[0].porClasse('rever-na-aula').length, 0);
+  assert.strictEqual(ponto.porClasse('confira').length, 1);
+  assert.strictEqual(ponto.achar((n) => n.attrs.id === 'm1-revisao')[0].porTag('details').length, 2);
+  const botao = ponto.porClasse('abrir-todas')[0];
+  botao.disparar('click');
+  assert.ok(!('open' in bloco[0].porTag('details')[0].attrs), 'o botão da revisão não abre os cartões da aula');
+});
+
+test('RF-08: na M01 todo cartão tem exemplo, armadilha e rever, com 2 ou 3 cartões por parada', () => {
+  const mod = require('../js/conteudo/ctfl/aula-m01').modulo;
+  assert.ok(M.validarModulo(mod).ok);
+  mod.revisao.forEach((c) => {
+    assert.ok(c.exemplo && c.armadilha && c.rever, c.pergunta);
+    assert.ok(c.exemplo.length <= 220 && c.armadilha.length <= 220, c.pergunta);
+  });
+  const por = {};
+  mod.revisao.forEach((c) => { if (c.confira) { por[c.confira] = (por[c.confira] || 0) + 1; } });
+  assert.ok(Object.keys(por).length >= 5, JSON.stringify(por));
+  Object.values(por).forEach((n) => assert.ok(n >= 2 && n <= 3, JSON.stringify(por)));
+});

@@ -29,18 +29,24 @@
   var sui = usar('simuladoUi', './simulado-ui');
   var nuv = usar('nuvemUi', './nuvem-ui');
   var evt = usar('eventos', '../nucleo/eventos');
+  var lei = usar('progressoLeitura', '../trilhas/progresso-leitura');
   var versao = usar('versao', '../config/versao');
   var cfg = usar('rodapeConfig', '../config/rodape-config');
 
   // Notas gravadas por módulo: qa.v1.<trilha>.nota.<modulo> (inteiro 0 a 100).
+  // Módulo "semTeste" (orientação) conta como aprovado quando a leitura do nível foi concluída.
+  // O valor é derivado em memória (nota mínima) e nunca é gravado.
   function lerNotas(store, trilhas) {
     var notas = {};
     trilhas.forEach(function (t) {
       notas[t.id] = {};
       modelo.modulosDe(t).forEach(function (m) {
-        notas[t.id][m.id] = store.ler(t.id + '.nota.' + m.id, null, function (v) {
+        var nota = store.ler(t.id + '.nota.' + m.id, null, function (v) {
           return typeof v === 'number' && v >= 0 && v <= 100;
         });
+        var nivel = (t.niveis || []).filter(function (n) { return n.modulos.indexOf(m) >= 0; })[0];
+        if (m.semTeste && nivel && (nota === null || nota < est.MINIMO) && lei.lida(store, t.id, nivel.id)) { nota = est.MINIMO; }
+        notas[t.id][m.id] = nota;
       });
     });
     return notas;

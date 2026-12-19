@@ -101,7 +101,13 @@
   function testes(doc, ctx, t, n) {
     var pl = plano.montarPlano(t);
     var est = plano.estados(pl, prova.resultadosDe(ctx.store, t.id, pl));
-    var itens = n.modulos.map(function (m) {
+    var comTeste = n.modulos.filter(function (m) { return !m.semTeste; });
+    if (!comTeste.length) {
+      return D.el(doc, 'section', { class: 'testes-nivel', 'aria-label': 'Conclusão do nível' }, [
+        D.el(doc, 'h3', { texto: 'Conclua a leitura do nível ' + n.id }),
+        D.el(doc, 'p', { texto: 'Este nível não tem teste. Toque em "Concluí a leitura" para liberar o próximo nível.' })]);
+    }
+    var itens = comTeste.map(function (m) {
       var i = pl.map(function (e) { return e.id; }).indexOf('teste-' + m.id);
       var e = pl[i]; var s = est[i];
       var rotulo = s.icone + ' ' + e.titulo + ' · ' + s.texto + (s.melhor === null ? '' : ' (melhor nota ' + s.melhor + '%)');
@@ -115,7 +121,7 @@
       D.el(doc, 'ul', {}, itens)]);
   }
 
-  function botaoLeitura(doc, ctx, t, n) {
+  function botaoLeitura(doc, ctx, t, n, win) {
     var caixa = D.el(doc, 'p', { class: 'leitura' });
     function estado() {
       caixa.textContent = '';
@@ -127,6 +133,8 @@
       b.addEventListener('click', function () {
         if (prog.concluir(ctx.store, ctx.bus, t.id, n.id) && ctx.avisos) { ctx.avisos.anunciar('Leitura do nível ' + n.id + ' concluída.'); }
         estado();
+        // Nível sem teste: a leitura libera o próximo nível, então a página recarrega para refletir isso.
+        if (n.modulos.some(function (m) { return m.semTeste; }) && win && win.location && typeof win.location.reload === 'function') { win.location.reload(); }
       });
       caixa.appendChild(b);
     }
@@ -167,7 +175,7 @@
     aula.sumario(doc, layout, itens);
     layout.appendChild(corpo);
     ponto.appendChild(layout);
-    ponto.appendChild(botaoLeitura(doc, ctx, t, n));
+    ponto.appendChild(botaoLeitura(doc, ctx, t, n, win));
     ponto.appendChild(testes(doc, ctx, t, n));
     ponto.appendChild(navegacao(doc, t, id, estados));
     return 'aula';

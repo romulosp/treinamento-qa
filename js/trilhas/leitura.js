@@ -4,7 +4,7 @@
   var QA = node ? null : (g.QA = g.QA || {});
   var PALAVRAS_POR_MINUTO = 200;
   var MINUTOS_FIXOS = 2; // cobrem a animação principal e os casos na prática
-  var IGNORADOS = ['id', 'tipo', 'versao', 'roteiro', 'testes', 'lab', 'revisao'];
+  var IGNORADOS = ['id', 'tipo', 'versao', 'roteiro', 'testes', 'lab', 'revisao', 'esquemas'];
   var PALAVRAS_REVISAO = 160; // leitura ativa: pensar antes de abrir a resposta
 
   function contar(s) { return s.trim() === '' ? 0 : s.trim().split(/\s+/).length; }

@@ -85,6 +85,20 @@
 .resposta-lista li{margin-bottom:4px}
 .porque{font-size:.88rem}
 .porque>strong{color:var(--muted)!important}
+.nota-revisao{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;line-height:1.6;margin:10px 0 0;padding:10px 12px;border-radius:8px;border-left:3px solid}
+.nota-revisao>.icone{flex:none;margin-top:3px}
+.nota-revisao strong{font-weight:650}
+.no-dia-a-dia{background:color-mix(in srgb,var(--acento) 7%,var(--superficie));border-color:var(--acento)}
+.no-dia-a-dia>.icone,.no-dia-a-dia strong{color:var(--acento)}
+.armadilha-prova{background:color-mix(in srgb,var(--ambar) 9%,var(--superficie));border-color:var(--ambar)}
+.armadilha-prova>.icone,.armadilha-prova strong{color:var(--ambar)}
+.rever-na-aula{margin:12px 0 0;font-size:.86rem}
+.rever-na-aula a{display:inline-flex;align-items:center;gap:6px;color:var(--acento);font-weight:600;text-decoration:none}
+.rever-na-aula a:hover,.rever-na-aula a:focus-visible{text-decoration:underline}
+.confira{display:grid;gap:8px;margin-top:22px;padding:16px;border:1px dashed color-mix(in srgb,var(--acento) 45%,var(--linha));border-radius:14px;background:color-mix(in srgb,var(--acento) 4%,var(--superficie))}
+.confira-titulo{display:flex;align-items:center;gap:8px;margin:0;font:600 .74rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}
+.confira-dica{margin:0 0 4px;font-size:.84rem}
+.confira .cartao-revisao summary{padding-top:12px;padding-bottom:12px}
 .pares{list-style:none;padding:0;display:grid;gap:6px}
 .pares li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--sutil)}
 .par-para{color:var(--texto);font-weight:600;padding-left:12px;border-left:2px solid var(--acento)}
@@ -98,6 +112,8 @@
  .campo{grid-template-columns:1fr;gap:2px}
  .pares li{grid-template-columns:1fr;gap:4px}
  .par-para{padding-left:10px}
+ .confira{padding:12px}
+ .nota-revisao{padding:9px 10px}
  .modulo table.conceitos,.conceitos tbody,.conceitos tr,.conceitos th,.conceitos td{display:block;width:auto}
  .conceitos thead{display:none}
  .conceitos tbody tr{border-bottom:1px solid var(--linha);padding:12px 14px}
@@ -107,7 +123,7 @@
 }
 @media print{
  .aula-layout{display:block}
- .aula-layout>.sumario,.abrir-todas{display:none}
+ .aula-layout>.sumario,.abrir-todas,.rever-na-aula{display:none}
  .cartao-revisao summary::after{display:none}
  .cartao-revisao::details-content{content-visibility:visible;display:block}
  .destaque,.cartao-revisao,.casos>li{break-inside:avoid}
@@ -119,3 +135,46 @@
 .cartao-revisao.compacto[open]>summary::after{top:19px}
 .afirmacao.compacto{padding:10px 14px}
 .afirmacao.compacto p{font-size:.9rem;line-height:1.55}
+/* Change 00023: esquemas animados na aula e revelação dos cartões. */
+.esquema{margin:22px 0 0;padding:18px;border:1px solid var(--linha);border-radius:14px;background:var(--superficie);max-width:none}
+.esquema-titulo{font:600 .74rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.esquema-legenda{margin:14px 0 10px;font-size:.9rem;color:var(--texto);min-height:3em}
+.esquema [data-visivel]{transition:opacity .45s ease,transform .45s cubic-bezier(.2,0,0,1),background-color .45s ease}
+.esquema [data-visivel=nao]{opacity:.12;transform:translateY(6px) scale(.97)}
+.fluxo,.faixas{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
+.faixas{margin-top:10px;gap:6px 24px}
+.no{--cor:var(--muted);position:relative;display:grid;align-content:start;gap:4px;padding:12px;border:1px solid var(--linha);border-top:3px solid var(--cor);border-radius:10px;background:var(--sutil);font-size:.86rem;line-height:1.45}
+.no strong{color:var(--cor);font-size:.95rem}
+.no-texto{color:var(--texto-suave)}
+.no-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 .72rem var(--mono);color:var(--superficie);background:var(--cor)}
+.no:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:calc(50% - .75em);color:var(--muted);font-weight:700}
+.faixa{--cor:var(--muted);border-top:2px solid var(--cor);padding-top:6px;text-align:center;font:600 .72rem/1.4 var(--mono);color:var(--cor);text-transform:uppercase;letter-spacing:.04em}
+:is(.no,.faixa).tom-acento{--cor:var(--acento)}:is(.no,.faixa).tom-ambar{--cor:var(--ambar)}
+:is(.no,.faixa).tom-verde{--cor:var(--verde)}:is(.no,.faixa).tom-vermelho{--cor:var(--vermelho)}
+.campos-bits{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;max-width:440px;margin-top:14px}
+.campo-bit{aspect-ratio:1;border-radius:4px;background:var(--acento)}
+.campo-bit[data-visivel=nao]{background:var(--sutil);outline:1px dashed var(--borda);opacity:1;transform:scale(.8)}
+.contador{margin:14px 0 0}.contador-numero{font:700 1.9rem/1.2 var(--mono);color:var(--acento)}.contador-rotulo{color:var(--muted);font-size:.88rem}
+.grade{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.caixa{min-height:52px;padding:4px;display:flex;flex-wrap:wrap;align-content:flex-end;gap:2px;border:1px solid var(--linha);border-radius:8px;background:var(--sutil);transition:opacity .4s ease,border-color .4s ease,box-shadow .4s ease}
+.ponto{width:5px;height:5px;border-radius:50%;background:var(--vermelho)}
+.grade[data-passo="2"] .caixa:not(.topo){opacity:.35}
+.grade[data-passo="2"] .topo{border-color:var(--vermelho);box-shadow:0 0 0 2px color-mix(in srgb,var(--vermelho) 30%,transparent)}
+@keyframes cair{from{opacity:0;transform:translateY(-14px)}}
+@keyframes revelar{from{opacity:0;transform:translateY(-4px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .grade[data-passo="1"] .ponto{animation:cair .5s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i) * 30ms)}
+ .cartao-revisao[open]>.resposta-revisao{animation:revelar .28s cubic-bezier(.2,0,0,1)}
+ .cartao-revisao[open]>.resposta-revisao>*{animation:revelar .32s cubic-bezier(.2,0,0,1) both}
+ .cartao-revisao[open]>.resposta-revisao>:nth-child(n+3){animation-delay:.08s}
+ .cartao-revisao[open]>.resposta-revisao>:nth-child(n+4){animation-delay:.16s}
+}
+@media(max-width:720px){
+ .fluxo,.faixas{grid-template-columns:1fr;gap:22px}
+ .faixas{gap:6px}.faixa{grid-column:auto!important;text-align:left}
+ .no:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-21px}
+ .grade{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .campos-bits{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .esquema{padding:14px}
+}
+@media print{.esquema-tocar{display:none}}

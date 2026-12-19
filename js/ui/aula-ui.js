@@ -7,6 +7,7 @@
   var modelo = usar('modelo', '../trilhas/modelo');
   var leitura = usar('leitura', '../trilhas/leitura');
   var anim = usar('animacaoUi', './animacao-ui');
+  var esquemaUi = usar('esquemaUi', './esquema-ui');
   var icones = usar('icones', './icones');
 
   var ROTULOS = {
@@ -56,7 +57,8 @@
     return { pergunta: t.slice(0, i + 1), resposta: t.slice(i + 2) };
   }
 
-  function respostaDe(doc, c) {
+  // ctx: { id do módulo, títulos das seções, semRever }.
+  function respostaDe(doc, c, ctx) {
     var partes = [];
     if (Array.isArray(c.resposta)) {
       partes.push(D.el(doc, 'p', { class: 'rotulo-resposta', texto: 'Resposta' }));
@@ -74,13 +76,25 @@
     if (c.porque) {
       partes.push(D.el(doc, 'p', { class: 'porque' }, [D.el(doc, 'strong', { texto: 'Por quê: ' }), c.porque]));
     }
+    if (c.exemplo) {
+      partes.push(D.el(doc, 'p', { class: 'nota-revisao no-dia-a-dia' }, [icone(doc, 'lightbulb', 15),
+        D.el(doc, 'span', {}, [D.el(doc, 'strong', { texto: 'No dia a dia: ' }), c.exemplo])]));
+    }
+    if (c.armadilha) {
+      partes.push(D.el(doc, 'p', { class: 'nota-revisao armadilha-prova' }, [icone(doc, 'triangle-alert', 15),
+        D.el(doc, 'span', {}, [D.el(doc, 'strong', { texto: 'Armadilha da prova: ' }), c.armadilha])]));
+    }
+    if (c.rever && ctx && !ctx.semRever && ctx.titulos[c.rever]) {
+      partes.push(D.el(doc, 'p', { class: 'rever-na-aula' }, [D.el(doc, 'a', { href: '#' + ctx.id + '-' + c.rever },
+        [icone(doc, 'arrow-right', 14), ' Rever na aula: ' + ctx.titulos[c.rever]])]));
+    }
     return partes;
   }
 
   // Devolve { el, abre }: só cartões com resposta viram <details>.
-  function cartao(doc, item) {
+  function cartao(doc, item, ctx) {
     var c = typeof item === 'string' ? dividir(item) : item;
-    var resposta = respostaDe(doc, c);
+    var resposta = respostaDe(doc, c, ctx);
     if (!resposta.length) {
       return { abre: false, el: D.el(doc, 'div', { class: 'cartao-revisao compacto afirmacao' }, [rico(doc, 'p', c.pergunta)]) };
     }
@@ -104,12 +118,29 @@
     return botao;
   }
 
+  function contexto(m, semRever) {
+    var titulos = {};
+    modelo.moldeDe(m).forEach(function (s) { if (m[s.chave] !== undefined) { titulos[s.chave] = s.titulo; } });
+    return { id: m.id, titulos: titulos, semRever: !!semRever };
+  }
+
+  // Cartões da revisão que também aparecem logo depois de uma seção da aula.
+  function confira(doc, m, chave) {
+    var lista = (Array.isArray(m.revisao) ? m.revisao : []).filter(function (c) { return c && c.confira === chave; });
+    if (!lista.length) { return null; }
+    var ctx = contexto(m, true);
+    return D.el(doc, 'aside', { class: 'confira', 'aria-label': 'Confira se entendeu' }, [
+      D.el(doc, 'p', { class: 'confira-titulo' }, [icone(doc, 'circle-help', 16), ' Confira se entendeu']),
+      D.el(doc, 'p', { class: 'confira-dica suave', texto: 'Responda de cabeça e só depois abra o cartão.' })
+    ].concat(lista.map(function (c) { return cartao(doc, c, ctx).el; })));
+  }
+
   function revisao(doc, v, m) {
-    var cartoes = []; var grupos = []; var atual = null;
+    var cartoes = []; var grupos = []; var atual = null; var ctx = contexto(m);
     v.forEach(function (item) {
       var nome = typeof item === 'string' ? '' : item.grupo || '';
       if (!atual || atual.nome !== nome) { atual = { nome: nome, itens: [] }; grupos.push(atual); }
-      var r = cartao(doc, item);
+      var r = cartao(doc, item, ctx);
       if (r.abre) { cartoes.push(r.el); }
       atual.itens.push(r.el);
     });
@@ -148,6 +179,11 @@
       D.el(doc, 'thead', {}, [cab]), D.el(doc, 'tbody', {}, linhas)])];
   }
 
+  function esquemaDe(doc, m, chave) {
+    var e = m.esquemas && m.esquemas[chave];
+    return e && esquemaUi ? esquemaUi.montar(doc, e).el : null;
+  }
+
   // Monta um módulo na ordem do molde. Devolve os itens do sumário.
   function modulo(doc, ponto, m) {
     var itens = [{ id: m.id, titulo: m.titulo, modulo: true }];
@@ -166,7 +202,8 @@
       var classe = 'secao secao-' + s.chave + (DESTAQUE[s.chave] ? ' destaque ' + DESTAQUE[s.chave] : '');
       partes.push(D.el(doc, 'section', { id: id, class: classe, 'aria-labelledby': id + '-t' },
         [D.el(doc, 'h3', { id: id + '-t' }, [icone(doc, ICONE_SECAO[s.chave], 18), s.titulo])]
-          .concat(conteudo(doc, s, m[s.chave], m))));
+          .concat(conteudo(doc, s, m[s.chave], m), [esquemaDe(doc, m, s.chave)],
+            s.tipo === 'revisao' ? [] : [confira(doc, m, s.chave)])));
     });
     ponto.appendChild(D.el(doc, 'article', { id: m.id, class: 'modulo' }, partes));
     return itens;

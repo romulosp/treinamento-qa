@@ -20,7 +20,9 @@
         estado = 'bloqueado'; motivo = 'Libere a trilha ' + trilha.titulo + ' antes.';
       } else if (ant && ant.estado !== 'concluido') {
         estado = 'bloqueado';
-        motivo = 'Aprove os testes do nível ' + trilha.niveis[i - 1].id + ' para liberar.';
+        motivo = trilha.niveis[i - 1].modulos.every(function (m) { return m.semTeste; })
+          ? 'Conclua a leitura do nível ' + trilha.niveis[i - 1].id + ' para liberar.'
+          : 'Aprove os testes do nível ' + trilha.niveis[i - 1].id + ' para liberar.';
       } else if (!n.modulos.length) {
         estado = 'embreve'; motivo = 'Conteúdo em preparação.';
       } else if (n.modulos.every(function (m) { return aprovado(notas, trilha, m); })) {
