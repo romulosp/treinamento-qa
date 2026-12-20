@@ -57,9 +57,10 @@ test('AC-03: cartões viram details com selo, grupo, ordem, pares e justificativ
   assert.ok(secao);
   assert.strictEqual(secao.porTag('details').length, 4);
   assert.strictEqual(secao.porClasse('afirmacao').length, 1);
-  assert.deepStrictEqual(secao.porTag('h4').map((h) => h.textContent), ['1.1 Objetivos 2', '1.3 Princípios 1']);
+  const nomes = secao.porClasse('revisao-grupo-nome').map((h) => h.textContent);
+  assert.deepStrictEqual([...new Set(nomes)], ['1.1 Objetivos', '1.3 Princípios']);
   assert.deepStrictEqual(secao.porClasse('selo-formato').map((s) => s.textContent), ['Conceito', 'Ordem', 'Associação']);
-  assert.strictEqual(secao.porTag('ol').length, 1);
+  assert.strictEqual(secao.porClasse('resposta-lista').filter((l) => l.tag === 'ol').length, 1);
   assert.strictEqual(secao.porClasse('pares')[0].porTag('li').length, 2);
   assert.match(secao.textContent, /Por quê: É da lista\./);
   assert.match(secao.textContent, /5 cartões · ≈ 1 min/);
@@ -68,18 +69,15 @@ test('AC-03: cartões viram details com selo, grupo, ordem, pares e justificativ
   assert.match(ponto.textContent, /revisão com 5 cartões/);
 });
 
-test('AC-03: o botão abre e fecha todas as respostas', () => {
+test('AC-03 (Change 00024): revisão em passos, cartões já abertos e um por vez', () => {
   const doc = new Doc(); const ponto = doc.createElement('div');
   Aula.modulo(doc, ponto, F.modulo('m1', { revisao: CARTOES }));
-  const botao = ponto.porClasse('abrir-todas')[0];
-  const cartoes = ponto.porTag('details');
-  botao.disparar('click');
+  assert.strictEqual(ponto.porClasse('abrir-todas').length, 0);
+  const cartoes = ponto.achar((n) => n.attrs.id === 'm1-revisao')[0].porTag('details');
   assert.ok(cartoes.every((c) => 'open' in c.attrs));
-  assert.strictEqual(botao.attrs['aria-pressed'], 'true');
-  assert.strictEqual(botao.textContent, 'Fechar todas as respostas');
-  botao.disparar('click');
-  assert.ok(cartoes.every((c) => !('open' in c.attrs)));
-  assert.strictEqual(botao.textContent, 'Abrir todas as respostas');
+  const passos = ponto.porClasse('revisao-passo');
+  assert.strictEqual(passos.length, CARTOES.length);
+  assert.strictEqual(passos.filter((p) => !('hidden' in p.attrs)).length, 1);
 });
 
 test('revisão só com afirmações não mostra o botão e usa o singular', () => {
@@ -178,9 +176,7 @@ test('AC-07: o cartão também aparece em "Confira se entendeu", logo depois da 
   assert.strictEqual(bloco[0].porClasse('rever-na-aula').length, 0);
   assert.strictEqual(ponto.porClasse('confira').length, 1);
   assert.strictEqual(ponto.achar((n) => n.attrs.id === 'm1-revisao')[0].porTag('details').length, 2);
-  const botao = ponto.porClasse('abrir-todas')[0];
-  botao.disparar('click');
-  assert.ok(!('open' in bloco[0].porTag('details')[0].attrs), 'o botão da revisão não abre os cartões da aula');
+  assert.ok(!('open' in bloco[0].porTag('details')[0].attrs), 'cartões da aula continuam fechados');
 });
 
 test('RF-08: na M01 todo cartão tem exemplo, armadilha e rever, com 2 ou 3 cartões por parada', () => {

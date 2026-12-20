@@ -178,3 +178,86 @@
  .esquema{padding:14px}
 }
 @media print{.esquema-tocar{display:none}}
+/* Change 00024: passos (stepper) em cartão e conceitos em cartões que viram. */
+.stepper-cartao{margin:22px 0 0;padding:18px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--superficie)}
+.stepper-cartao-titulo{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 .74rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stepper-cartao-titulo .icone{color:var(--acento)}
+.stepper-trilho{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start}
+.stepper-item{display:flex;align-items:center;flex:1 1 0;min-width:0}
+.stepper-item:last-child{flex:0 0 auto}
+.stepper-item:not(:last-child)::after{content:"";flex:1 1 12px;min-width:8px;height:1px;margin:0 8px;background:var(--linha)}
+.stepper-item[data-estado=feito]:not(:last-child)::after{background:var(--acento)}
+.stepper-passo{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:4px 2px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:.76rem;line-height:1.25;text-align:center;cursor:pointer}
+.stepper-passo:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.stepper-passo:hover{color:var(--texto)}}
+.stepper-n{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--muted);color:var(--superficie);font:600 .78rem/1 var(--mono)}
+.stepper-n .icone{display:none}
+.stepper-rotulo{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:14ch}
+.stepper-item[data-estado=atual] .stepper-n{background:var(--acento);color:var(--acento-texto);box-shadow:0 0 0 4px color-mix(in srgb,var(--acento) 18%,transparent)}
+.stepper-item[data-estado=atual] .stepper-passo{color:var(--texto);font-weight:620}
+.stepper-item[data-estado=feito] .stepper-n{background:var(--acento);color:var(--acento-texto)}
+.stepper-item[data-estado=feito] .stepper-num{display:none}
+.stepper-item[data-estado=feito] .stepper-n .icone{display:inline-block}
+.stepper-progresso{height:3px;margin:12px 0 16px;border-radius:3px;background:var(--linha);overflow:hidden}
+.stepper-barra{display:block;height:100%;width:0;background:var(--acento);transition:width .45s cubic-bezier(.2,0,0,1)}
+.stepper-paineis>[hidden]{display:none!important}
+.stepper-painel{min-height:5.5em}
+.stepper-titulo-passo{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-size:1rem;color:var(--texto)}
+.stepper-etapa{font:600 .7rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--acento)}
+.stepper-painel p{margin:0}
+.stepper-acoes{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.stepper-acoes [hidden]{display:none}
+.stepper-acoes .botao{flex:0 0 auto;white-space:nowrap}
+.stepper-conta{margin:0;font-size:.8rem;text-align:center;flex:1 1 auto;white-space:nowrap}
+@media screen and (prefers-reduced-motion:no-preference){
+ .stepper-painel:not([hidden]){animation:revelar .32s cubic-bezier(.2,0,0,1)}
+}
+@media screen and (prefers-reduced-motion:reduce){.stepper-barra{transition:none}}
+/* Muitos passos (revisão): só os números, trilho rola sozinho se faltar espaço. */
+.stepper.longo .stepper-trilho{overflow-x:auto;padding:6px 16px;scrollbar-width:thin}
+.stepper.longo .stepper-rotulo{display:none}
+.stepper.longo .stepper-item:not(:last-child)::after{margin:0 3px;min-width:6px}
+.stepper.longo .stepper-n{width:24px;height:24px;font-size:.72rem}
+.secao-revisao .stepper .cartao-revisao{margin:0}
+.revisao-grupo-nome{margin:0 0 8px;font:600 .72rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stepper.longo .stepper-trilho{scroll-behavior:smooth;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.stepper.longo .stepper-item{flex:0 0 auto}
+.stepper.longo .stepper-item:not(:last-child)::after{flex:0 0 14px;min-width:14px}
+.stepper.longo .stepper-n{width:26px;height:26px}
+@media(prefers-reduced-motion:reduce){.stepper.longo .stepper-trilho{scroll-behavior:auto}}
+/* Cartões que viram: frente com o termo, verso com a analogia. */
+.cartoes-virar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cartoes-virar>li{display:flex}
+.virar{display:grid;width:100%;height:100%;min-height:172px;padding:0;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;perspective:900px;color:inherit}
+.virar>span{grid-area:1/1;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--linha);border-radius:12px;background:var(--superficie);backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,0,0,1),visibility 0s .25s}
+.virar-verso{transform:rotateY(180deg);visibility:hidden;background:color-mix(in srgb,var(--acento) 7%,var(--superficie))!important;border-color:color-mix(in srgb,var(--acento) 45%,transparent)!important}
+.virar[aria-pressed=true] .virar-frente{transform:rotateY(-180deg);visibility:hidden}
+.virar[aria-pressed=true] .virar-verso{transform:rotateY(0);visibility:visible}
+.virar:focus-visible>span{outline:2px solid var(--acento);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.virar:hover>span{border-color:var(--borda)}}
+.virar-termo{color:var(--texto);font-size:.95rem}
+.virar-rotulo{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acento)}
+.virar-texto{color:var(--texto-suave);font-size:.86rem;line-height:1.5}
+.virar-dica{margin-top:auto;font-size:.74rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.virar>span{transition:none}}
+@media(max-width:720px){
+ .stepper-cartao{padding:14px}
+ .stepper-rotulo{display:none}
+ .stepper-item[data-estado=atual] .stepper-rotulo{display:none}
+ .stepper-n{width:24px;height:24px}
+ .stepper-acoes{gap:8px}
+ .stepper-acoes .botao{padding-left:12px;padding-right:12px}
+ .stepper-conta{font-size:.74rem}
+ .stepper-acoes .botao .icone{display:none}
+ .stepper-item:not(:last-child)::after{margin:0 4px;min-width:4px}
+ .cartoes-virar{grid-template-columns:1fr}
+ .virar{min-height:0}
+}
+@media print{
+ .stepper-trilho,.stepper-progresso,.stepper-acoes{display:none!important}
+ .stepper-paineis>[hidden]{display:block!important}
+ .stepper-painel{min-height:0;margin-bottom:10px}
+ .virar>span{position:static;transform:none!important;visibility:visible!important}
+ .virar{display:flex;flex-direction:column;gap:6px}
+ .virar-dica{display:none}
+}

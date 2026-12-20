@@ -98,6 +98,23 @@
       return p;
     }, []);
   }
+  // Change 00024: passos (stepper) dentro de uma seção: { titulo, passos: [{ titulo, texto }] }, de 2 a 8 passos.
+  function passosOk(d) {
+    return !!d && typeof d === 'object' && !Array.isArray(d) && so(d, ['titulo', 'passos']) && texto(d.titulo) &&
+      Array.isArray(d.passos) && d.passos.length >= 2 && d.passos.length <= 8 &&
+      d.passos.every(function (x) { return x && typeof x === 'object' && so(x, ['titulo', 'texto']) && texto(x.titulo) && texto(x.texto); });
+  }
+  function passos(m, molde) {
+    if (m.passos === undefined) { return []; }
+    if (!m.passos || typeof m.passos !== 'object' || Array.isArray(m.passos)) { return ['Passos inválidos.']; }
+    var chaves = molde.map(function (s) { return s.chave; });
+    return Object.keys(m.passos).reduce(function (p, k) {
+      if (chaves.indexOf(k) < 0 || k === 'revisao') { p.push('Passos em seção inexistente "' + k + '".'); }
+      else if (!passosOk(m.passos[k])) { p.push('Passos da seção "' + k + '" inválidos.'); }
+      return p;
+    }, []);
+  }
+
   function par(p) { return Array.isArray(p) && p.length === 2 && p.every(texto); }
 
   // Cartão estruturado: pergunta e resposta (texto ou lista), ou pares para associação.
@@ -136,7 +153,8 @@
     if (m.roteiro !== undefined && !texto(m.roteiro)) { p.push('Roteiro de animação inválido.'); }
     if (m.semTeste !== undefined && (m.semTeste !== true || m.tipo !== 'intro')) { p.push('semTeste só vale como true em módulo do tipo "intro".'); }
     var molde = moldeDe(m);
-    var conhecidas = TECNICOS.concat(['semTeste'], molde.map(function (s) { return s.chave; }));
+    if (m.conceitosVirar !== undefined && (m.conceitosVirar !== true || m.tipo !== 'intro')) { p.push('conceitosVirar só vale como true em módulo do tipo "intro".'); }
+    var conhecidas = TECNICOS.concat(['semTeste', 'conceitosVirar', 'passos'], molde.map(function (s) { return s.chave; }));
     molde.forEach(function (s) {
       if (m[s.chave] === undefined) {
         if (!s.opcional) { p.push('Falta a seção "' + s.titulo + '".'); }
@@ -144,7 +162,7 @@
         p.push('Seção "' + s.titulo + '" incompleta ou com texto inválido (mínimo ' + (s.min || 'todos os campos') + ').');
       }
     });
-    p = p.concat(ligacoes(m, molde), esquemas(m, molde));
+    p = p.concat(ligacoes(m, molde), esquemas(m, molde), passos(m, molde));
     Object.keys(m).forEach(function (k) {
       if (conhecidas.indexOf(k) < 0) { p.push('Campo desconhecido: ' + k + '.'); }
     });
@@ -192,7 +210,7 @@
 
   var api = {
     MOLDE_PADRAO: MOLDE_PADRAO, MOLDE_INTRO: MOLDE_INTRO, TECNICOS: TECNICOS, FORMATOS: FORMATOS, moldeDe: moldeDe,
-    cartaoOk: cartao, MAX_CONFIRA: MAX_CONFIRA, esquemaOk: esquema,
+    cartaoOk: cartao, MAX_CONFIRA: MAX_CONFIRA, esquemaOk: esquema, passosOk: passosOk,
     validarModulo: validarModulo, validarTrilha: validarTrilha, registrar: registrar, modulosDe: modulosDe
   };
   if (node) { module.exports = api; } else { QA.modelo = api; }

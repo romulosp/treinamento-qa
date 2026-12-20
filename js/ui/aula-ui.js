@@ -8,6 +8,7 @@
   var leitura = usar('leitura', '../trilhas/leitura');
   var anim = usar('animacaoUi', './animacao-ui');
   var esquemaUi = usar('esquemaUi', './esquema-ui');
+  var stepperUi = usar('stepperUi', './stepper-ui');
   var icones = usar('icones', './icones');
 
   var ROTULOS = {
@@ -102,20 +103,9 @@
     if (c.tipo) { cabeca.push(D.el(doc, 'span', { class: 'selo-formato', texto: FORMATO[c.tipo] })); }
     cabeca.push(D.el(doc, 'span', { class: 'pergunta-revisao', texto: c.pergunta }));
     var classe = typeof item === 'string' ? 'cartao-revisao compacto' : 'cartao-revisao';
-    return { abre: true, el: D.el(doc, 'details', { class: classe }, [D.el(doc, 'summary', {}, cabeca),
+    var sumario = D.el(doc, 'summary', {}, cabeca);
+    return { abre: true, cabeca: sumario, el: D.el(doc, 'details', { class: classe }, [sumario,
       D.el(doc, 'div', { class: 'resposta-revisao' }, resposta)]) };
-  }
-
-  function botaoTodas(doc, cartoes) {
-    var botao = D.el(doc, 'button', { type: 'button', class: 'botao secundario abrir-todas', 'aria-pressed': 'false',
-      texto: 'Abrir todas as respostas' });
-    botao.addEventListener('click', function () {
-      var abrir = botao.getAttribute('aria-pressed') !== 'true';
-      cartoes.forEach(function (c) { if (abrir) { c.setAttribute('open', ''); } else { c.removeAttribute('open'); } });
-      botao.setAttribute('aria-pressed', abrir ? 'true' : 'false');
-      botao.textContent = abrir ? 'Fechar todas as respostas' : 'Abrir todas as respostas';
-    });
-    return botao;
   }
 
   function contexto(m, semRever) {
@@ -135,24 +125,20 @@
     ].concat(lista.map(function (c) { return cartao(doc, c, ctx).el; })));
   }
 
+  // Change 00024: a revisão final vira passos, um cartão por vez, já aberto com a resposta.
   function revisao(doc, v, m) {
-    var cartoes = []; var grupos = []; var atual = null; var ctx = contexto(m);
-    v.forEach(function (item) {
-      var nome = typeof item === 'string' ? '' : item.grupo || '';
-      if (!atual || atual.nome !== nome) { atual = { nome: nome, itens: [] }; grupos.push(atual); }
+    var ctx = contexto(m);
+    var passos = v.map(function (item, i) {
       var r = cartao(doc, item, ctx);
-      if (r.abre) { cartoes.push(r.el); }
-      atual.itens.push(r.el);
+      if (r.abre) { r.el.setAttribute('open', ''); }
+      var grupo = typeof item === 'string' ? '' : item.grupo || '';
+      var el = D.el(doc, 'div', { class: 'revisao-passo' }, [grupo ? D.el(doc, 'p', { class: 'revisao-grupo-nome', texto: grupo }) : null, r.el]);
+      return { titulo: 'Cartão ' + (i + 1), el: el, cabeca: r.cabeca || r.el };
     });
     var resumo = v.length + (v.length === 1 ? ' cartão' : ' cartões') + ' · ≈ ' + leitura.minutosRevisao(m) +
-      ' min. Responda de cabeça antes de abrir cada um.';
-    var meta = D.el(doc, 'div', { class: 'revisao-meta' },
-      [D.el(doc, 'p', { class: 'suave', texto: resumo }), cartoes.length ? botaoTodas(doc, cartoes) : null]);
-    return [meta].concat(grupos.map(function (gr) {
-      var titulo = gr.nome ? [D.el(doc, 'h4', {}, [gr.nome + ' ',
-        D.el(doc, 'span', { class: 'contagem', texto: String(gr.itens.length) })])] : [];
-      return D.el(doc, 'div', { class: 'revisao-grupo' }, titulo.concat(gr.itens));
-    }));
+      ' min. Leia a pergunta, pense na resposta e confira logo abaixo.';
+    return [D.el(doc, 'div', { class: 'revisao-meta' }, [D.el(doc, 'p', { class: 'suave', texto: resumo })]),
+      stepperUi.montar(doc, passos, 'Cartões da revisão').el];
   }
 
   function conteudo(doc, s, v, m) {
@@ -184,6 +170,16 @@
     return e && esquemaUi ? esquemaUi.montar(doc, e).el : null;
   }
 
+  // Change 00024: conceitos em cartões que viram e passos (stepper) em pontos escolhidos.
+  function conteudoDe(doc, s, m) {
+    if (s.tipo === 'conceitos' && m.conceitosVirar && stepperUi) { return [stepperUi.cartoesVirar(doc, m[s.chave])]; }
+    return conteudo(doc, s, m[s.chave], m);
+  }
+  function passosDe(doc, m, chave) {
+    var p = m.passos && m.passos[chave];
+    return p && stepperUi ? stepperUi.cartao(doc, p).el : null;
+  }
+
   // Monta um módulo na ordem do molde. Devolve os itens do sumário.
   function modulo(doc, ponto, m) {
     var itens = [{ id: m.id, titulo: m.titulo, modulo: true }];
@@ -202,7 +198,7 @@
       var classe = 'secao secao-' + s.chave + (DESTAQUE[s.chave] ? ' destaque ' + DESTAQUE[s.chave] : '');
       partes.push(D.el(doc, 'section', { id: id, class: classe, 'aria-labelledby': id + '-t' },
         [D.el(doc, 'h3', { id: id + '-t' }, [icone(doc, ICONE_SECAO[s.chave], 18), s.titulo])]
-          .concat(conteudo(doc, s, m[s.chave], m), [esquemaDe(doc, m, s.chave)],
+          .concat(conteudoDe(doc, s, m), [passosDe(doc, m, s.chave), esquemaDe(doc, m, s.chave)],
             s.tipo === 'revisao' ? [] : [confira(doc, m, s.chave)])));
     });
     ponto.appendChild(D.el(doc, 'article', { id: m.id, class: 'modulo' }, partes));
