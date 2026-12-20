@@ -67,7 +67,7 @@
       return D.el(doc, 'li', { class: 'caixa' + (topo.indexOf(i) >= 0 ? ' topo' : ''), title: v + ' defeitos' }, pts);
     });
     var soma = topo.reduce(function (a, i) { return a + e.modulos[i]; }, 0);
-    var el = D.el(doc, 'ol', { class: 'grade', 'aria-label': e.modulos.length + ' módulos, ' + total + ' defeitos; ' +
+    var el = D.el(doc, 'ol', { class: 'grade-defeitos', 'aria-label': e.modulos.length + ' módulos, ' + total + ' defeitos; ' +
       e.destaque + ' módulos concentram ' + soma }, caixas);
     return {
       corpo: [el], total: e.etapas.length,

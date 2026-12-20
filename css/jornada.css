@@ -155,15 +155,15 @@
 .campo-bit{aspect-ratio:1;border-radius:4px;background:var(--acento)}
 .campo-bit[data-visivel=nao]{background:var(--sutil);outline:1px dashed var(--borda);opacity:1;transform:scale(.8)}
 .contador{margin:14px 0 0}.contador-numero{font:700 1.9rem/1.2 var(--mono);color:var(--acento)}.contador-rotulo{color:var(--muted);font-size:.88rem}
-.grade{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.grade-defeitos{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
 .caixa{min-height:52px;padding:4px;display:flex;flex-wrap:wrap;align-content:flex-end;gap:2px;border:1px solid var(--linha);border-radius:8px;background:var(--sutil);transition:opacity .4s ease,border-color .4s ease,box-shadow .4s ease}
 .ponto{width:5px;height:5px;border-radius:50%;background:var(--vermelho)}
-.grade[data-passo="2"] .caixa:not(.topo){opacity:.35}
-.grade[data-passo="2"] .topo{border-color:var(--vermelho);box-shadow:0 0 0 2px color-mix(in srgb,var(--vermelho) 30%,transparent)}
+.grade-defeitos[data-passo="2"] .caixa:not(.topo){opacity:.35}
+.grade-defeitos[data-passo="2"] .topo{border-color:var(--vermelho);box-shadow:0 0 0 2px color-mix(in srgb,var(--vermelho) 30%,transparent)}
 @keyframes cair{from{opacity:0;transform:translateY(-14px)}}
 @keyframes revelar{from{opacity:0;transform:translateY(-4px)}}
 @media screen and (prefers-reduced-motion:no-preference){
- .grade[data-passo="1"] .ponto{animation:cair .5s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i) * 30ms)}
+ .grade-defeitos[data-passo="1"] .ponto{animation:cair .5s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i) * 30ms)}
  .cartao-revisao[open]>.resposta-revisao{animation:revelar .28s cubic-bezier(.2,0,0,1)}
  .cartao-revisao[open]>.resposta-revisao>*{animation:revelar .32s cubic-bezier(.2,0,0,1) both}
  .cartao-revisao[open]>.resposta-revisao>:nth-child(n+3){animation-delay:.08s}
@@ -173,7 +173,7 @@
  .fluxo,.faixas{grid-template-columns:1fr;gap:22px}
  .faixas{gap:6px}.faixa{grid-column:auto!important;text-align:left}
  .no:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-21px}
- .grade{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .grade-defeitos{grid-template-columns:repeat(7,minmax(0,1fr))}
  .campos-bits{grid-template-columns:repeat(10,minmax(0,1fr))}
  .esquema{padding:14px}
 }
